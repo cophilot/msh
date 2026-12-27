@@ -74,6 +74,7 @@ class MSH:
             MSHCommand("copy", "cp"),
             MSHCommand("details", "d"),
             MSHCommand("edit", "e"),
+            MSHCommand("git-log"),
             MSHCommand("help", "h"),
             MSHCommand("new", "n"),
             MSHCommand("list", "ls"),
