@@ -2,6 +2,12 @@
 
 ---
 
+## [v1.4.0](https://github.com/cophilot/msh/milestone/16) (2026-??-??)
+
+- Added `git-log` command [#41](https://github.com/cophilot/msh/issues/41)
+
+---
+
 ## [v1.3.0](https://github.com/cophilot/msh/milestone/13) (2026-07-25)
 
 - Added `-say-hello` flag for the `new` command [#46](https://github.com/cophilot/msh/issues/46)
