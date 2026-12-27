@@ -49,6 +49,7 @@ ALL_MSH_COMMANDS=(
 	"docs"
 	"edit"
 	"generate_docs"
+	"git-log"
 	"help"
 	"list"
 	"manual"

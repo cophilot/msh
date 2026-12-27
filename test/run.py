@@ -2,6 +2,7 @@ import sys
 import traceback
 
 from cases.help import HelpTestCase
+from cases.git_log import GitLogTestCase
 from cases.version import VersionTestCase
 from cases.new import NewTestCase
 from cases.move import MoveTestCase
@@ -30,6 +31,7 @@ FILTER = ""
 def get_all_test_cases():
     return [
         HelpTestCase(),
+        GitLogTestCase(),
         VersionTestCase(),
         CollectionNewTestCase(),
         CollectionListTestCase(),

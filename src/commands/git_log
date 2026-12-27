@@ -1,0 +1,42 @@
+#!/bin/bash
+
+###START###
+
+# Show the commit history of a collection
+function git_log_command {
+	require_git
+	require_msh_home_dir
+
+	local collection_name=${VALUES[0]}
+	if [ "${#VALUES[@]}" -ne 1 ] || [[ "$collection_name" == */* || "$collection_name" == "." || "$collection_name" == ".." ]]; then
+		log_e "Expected a collection name"
+		myexit 1
+	fi
+
+	local collection_path="$HOME_DIR/$collection_name"
+	if [ ! -d "$collection_path" ]; then
+		log_e "Collection '$collection_name' does not exist"
+		myexit 1
+	fi
+	# A plain collection may itself be inside another repository.
+	if [ ! -e "$collection_path/.git" ]; then
+		log_e "Collection '$collection_name' is not a git repository"
+		myexit 1
+	fi
+
+	log "Git log of $collection_name..."
+	if [ "$(is_flag_specified '--quiet' '--q')" == "true" ]; then
+		git -C "$collection_path" log >/dev/null 2>&1 || myexit 1
+	else
+		git -C "$collection_path" log || myexit 1
+	fi
+}
+
+# Print help for the git-log command
+function git_log_help {
+	log "  git-log <collection-name> - Show the git log of a collection"
+	log "      collection-name - The name of the collection"
+	log ""
+}
+
+###END###
